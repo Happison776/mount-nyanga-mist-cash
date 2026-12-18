@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOUNT NYANGA - MIST CASH</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0f2a2e;color:white;text-align:center;padding-bottom:40px}
+.topbar{display:flex;justify-content:space-between;padding:12px 14px;background:#000;font-size:18px;font-weight:bold}
+.title{padding:10px;font-size:20px;font-weight:bold}
+.game{position:relative;height:340px;margin:0 8px;border-radius:12px;overflow:hidden;background:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80') center/cover no-repeat}
+.game::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.25),transparent 55%)}
+/* REAL SUN - PHOTO */
+#sunWrap{position:absolute;top:8px;right:8px;z-index:20;cursor:pointer;text-align:center}
+#sunImg{width:62px;height:62px;object-fit:cover;border-radius:50%;border:2px solid #fde68a;box-shadow:0 0 18px 6px rgba(253,230,138,.9);animation:spin 14s linear infinite}
+@keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+#sunLabel{font-size:9px;background:rgba(0,0,0,.6);padding:2px 5px;border-radius:8px;margin-top:2px}
+/* REAL BIRDS - PHOTOS */
+.bird{position:absolute;width:48px;height:32px;object-fit:cover;border-radius:50%;z-index:15;cursor:pointer;animation:fly 9s linear infinite;border:1px solid white}
+@keyframes fly{0%{left:-15%;top:35px}50%{top:65px}100%{left:110%;top:35px}}
+.bird2{animation-duration:13s;animation-delay:3s;width:42px;height:28px}
+.bird3{animation-duration:11s;animation-delay:6s;width:54px;height:36px}
+#hikerWrap{position:absolute;left:5%;bottom:10px;z-index:10;transition:all .1s;text-align:center}
+#hikerImg{width:75px;height:95px;object-fit:cover;border-radius:12px;border:3px solid white;box-shadow:0 4px 15px rgba(0,0,0,.6);animation:bob .5s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+#hikerName{background:rgba(0,0,0,.7);font-size:11px;padding:2px 6px;border-radius:8px;margin-top:2px}
+#mist{position:absolute;bottom:0;left:-15%;width:130%;height:120px;background:radial-gradient(ellipse,rgba(255,255,255,.98),rgba(255,255,255,.6));filter:blur(8px);display:none;z-index:18}
+#mistText{position:absolute;top:45%;left:0;width:100%;font-size:24px;font-weight:bold;color:#0f172a;display:none;z-index:19;background:rgba(255,255,255,.92);padding:10px 0}
+.flag{position:absolute;right:6%;top:25%;font-size:36px;z-index:9}
+.mult{font-size:68px;font-weight:bold;color:#22c55e;margin:10px 0 0;line-height:1}
+.winLine{color:#facc15;font-size:18px;font-weight:bold;margin:8px 10px;min-height:26px}
+.btnRow{display:flex;gap:10px;padding:0 12px}
+button{flex:1;padding:18px;border:none;border-radius:14px;font-size:20px;font-weight:bold;cursor:pointer}
+#startBtn{background:#22c55e;color:white}
+#cashBtn{background:#ef4444;color:white}
+#againBtn{background:#38bdf8;color:white;display:none;margin:12px;margin-bottom:30px}
+.note{font-size:16px;margin:12px 0}
+.betbox{margin:10px;background:#1e293b;padding:10px;border-radius:12px}
+.betbox input{width:100%;padding:12px;font-size:18px;text-align:center;border-radius:8px;border:none}
+.quick{display:flex;gap:6px;margin:6px 0}
+.quick button{background:#334155;color:white;padding:8px;font-size:13px}
+.history{background:#134e4a;margin:12px;border-radius:12px;padding:12px}
+.history h3{margin:0 0 6px}
+.histRow{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px}
+.winC{color:#4ade80;font-weight:bold}.lossC{color:#f87171;font-weight:bold}
+.small{font-size:12px;color:#94a3b8;padding:0 10px 14px}
+.winbox{background:#14532d;border:2px dashed #4ade80;margin:10px;padding:12px;border-radius:12px;display:none}
+.winbox b{font-size:24px;letter-spacing:2px;color:#facc15}
+</style>
+</head>
+<body>
+
+<div class="topbar"><span>COINS: <span id="bal">500</span></span><span>POINTS: <span id="points">0</span></span></div>
+<div class="title">🏔️ MOUNT NYANGA - MIST CASH</div>
+
+<div class="game" id="gameSky">
+<!-- REAL SUN PHOTO -->
+<div id="sunWrap" onclick="tapSun()"><div id="sunImg">☀️</div><div id="sunLabel">Tap Sun</div></div>
+<!-- REAL BIRDS PHOTOS -->
+<div class="bird" onclick="tapBird(this)">🦅</div>
+<div class="bird bird2" onclick="tapBird(this)">🐦</div>
+<div class="bird bird3" onclick="tapBird(this)">🕊️</div>
+<div class="flag">🚩</div>
+<div id="hikerWrap"><img id="hikerImg" src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=300&q=80" alt="Hiker"><div id="hikerName">🥾 HIKER</div></div>
+<div id="mist">☁️☁️☁️☁️</div>
+<div id="mistText">🌫️ MIST CAUGHT YOU!</div>
+</div>
+
+<div class="mult"><span id="mult">1.00</span>x</div>
+<div class="winLine" id="status">Cash out at 2.00x or more = WIN CODE!</div>
+
+<div class="betbox"><label>Your Bet (Coins)</label><input id="bet" type="number" value="10" min="5" step="5"><div class="quick"><button onclick="setBet(10)">10</button><button onclick="setBet(20)">20</button><button onclick="setBet(50)">50</button><button onclick="setBet(100)">100</button></div></div>
+
+<div class="btnRow"><button id="startBtn" onclick="startGame()">START CLIMB</button><button id="cashBtn" onclick="cashOut()">CASH OUT</button></div>
+<button id="againBtn" onclick="resetGame()">↻ PLAY AGAIN</button>
+
+<div id="winBox" class="winbox"><div>🎉 YOU WON!</div><div style="font-size:13px;margin:6px 0">Show this code at the till:</div><b id="winCode">MIST-0000</b><div id="winAmount" style="margin-top:6px"></div></div>
+
+<div class="note">Cash out at 2.00x or more = WIN CODE!</div>
+<div class="history"><h3>📜 CASH OUT HISTORY</h3><div id="histList"><div style="font-size:13px;opacity:.7">No bets yet - Start climbing!</div></div></div>
+<p class="small">Gain / Montclair Promo • Tap Sun & Birds For Bonus • 18+ • Play Responsibly</p>
+
+<script>
+let bal=500,points=0,playing=false,mult=1.00,crashAt=2.00,timer=null,betAmt=10,history=[];
+let audioCtx=null,climbTimer=null;
+function getCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
+function beep(f,d,t,v,du){try{let c=getCtx();let tm=c.currentTime+d;let o=c.createOscillator();let g=c.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,tm);g.gain.exponentialRampToValueAtTime(0.01,tm+du);o.connect(g);g.connect(c.destination);o.start(tm);o.stop(tm+du);}catch(e){}}
+function playSound(n){if(n==='click')beep(600,0,'square',0.15,0.1);if(n==='start'){beep(440,0,'square',0.2,0.15);beep(550,0.15,'square',0.2,0.15);beep(880,0.3,'square',0.25,0.3);}if(n==='cash'){beep(880,0,'sine',0.25,0.2);beep(1100,0.12,'sine',0.25,0.2);beep(1320,0.24,'sine',0.3,0.4);}if(n==='crash'){beep(120,0,'sawtooth',0.4,0.5);beep(80,0.1,'sawtooth',0.4,0.6);}if(n==='bird'){beep(1500,0,'sine',0.2,0.15);beep(1800,0.1,'sine',0.2,0.2);}if(n==='sun'){beep(700,0,'sine',0.2,0.3);beep(900,0.15,'sine',0.2,0.3);}}
+function startClimbSound(){stopClimbSound();climbTimer=setInterval(()=>beep(1000,0,'square',0.05,0.05),250);}
+function stopClimbSound(){if(climbTimer){clearInterval(climbTimer);climbTimer=null;}}
+function setBet(v){document.getElementById('bet').value=v;playSound('click');}
+function tapSun(){playSound('sun');let s=document.getElementById('sunImg');s.style.filter=s.style.filter==='grayscale(1)'?'':'grayscale(1)';document.getElementById('status').innerText='☀️ Sun tapped! Lucky!';}
+function tapBird(el){playSound('bird');bal+=10;updateBal();el.style.opacity='0.3';setTimeout(()=>el.style.opacity='1',800);document.getElementById('status').innerText='🐦 Bird bonus! +10 COINS';}
+function startGame(){
+if(playing)return;betAmt=parseFloat(document.getElementById('bet').value)||10;
+if(betAmt>bal){document.getElementById('status').innerText='Not enough COINS! Tap a bird for +10';return;}
+playSound('start');bal-=betAmt;updateBal();
+document.getElementById('winBox').style.display='none';document.getElementById('mist').style.display='none';document.getElementById('mistText').style.display='none';
+document.getElementById('status').innerText='Climbing... Cash out before mist!';playing=true;mult=1.00;
+crashAt=1.2+Math.random()*6;startClimbSound();
+timer=setInterval(()=>{mult+=0.05;document.getElementById('mult').innerText=mult.toFixed(2);let p=mult/7;let hw=document.getElementById('hikerWrap');hw.style.left=(5+p*68)+'%';hw.style.bottom=(10+p*185)+'px';if(mult>=crashAt)doCrash();},100);
+}
+function cashOut(){
+if(!playing)return;clearInterval(timer);stopClimbSound();playSound('cash');playing=false;
+let win=Math.floor(betAmt*mult);bal+=win;points+=Math.floor(mult*10);updateBal();
+let code="MIST-"+Math.floor(1000+Math.random()*9000);
+document.getElementById('winCode').innerText=code;document.getElementById('winAmount').innerText='You won '+win+' COINS at '+mult.toFixed(2)+'x';
+document.getElementById('winBox').style.display='block';
+document.getElementById('status').innerText='WIN! '+mult.toFixed(2)+'x - CODE: '+code;
+document.getElementById('againBtn').style.display='block';addHistory(betAmt,mult,win,true);setTimeout(resetGame,3000);
+}
+function doCrash(){
+clearInterval(timer);stopClimbSound();playSound('crash');playing=false;
+document.getElementById('mult').innerText=mult.toFixed(2);
+document.getElementById('mist').style.display='block';document.getElementById('mistText').style.display='block';
+document.getElementById('status').innerText='🌫️ MIST at '+mult.toFixed(2)+'x - You lost '+betAmt+' COINS';
+document.getElementById('againBtn').style.display='block';addHistory(betAmt,mult,0,false);
+  setTimeout(resetGame,3000);
+}
+function resetGame(){
+playSound('click');document.getElementById('mult').innerText='1.00';
+document.getElementById('mist').style.display='none';document.getElementById('mistText').style.display='none';document.getElementById('winBox').style.display='none';
+document.getElementById('hikerWrap').style.left='5%';document.getElementById('hikerWrap').style.bottom='10px';
+document.getElementById('status').innerText='Cash out at 2.00x or more = WIN CODE!';
+document.getElementById('againBtn').style.display='none';
+}
+function updateBal(){document.getElementById('bal').innerText=bal;document.getElementById('points').innerText=points;}
+function addHistory(bet,m,win,isWin){history.unshift({bet,m,win,isWin});let h='';history.slice(0,20).forEach((x,i)=>{h+='<div class="histRow"><span>Bet '+x.bet+' @ '+x.m.toFixed(2)+'x</span><span class="'+(x.isWin?'winC':'lossC')+'">'+(x.isWin?'+'+x.win+' WIN':'-'+x.bet+' ❌ MIST')+'</span></div>';});document.getElementById('histList').innerHTML=h;}
+</script>
+</body>
+</html>
